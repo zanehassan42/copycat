@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copycat prototype</title>
+<meta name="claude:search" content="A playable prototype of Copycat, a daily trend game. Each day you answer three prompts by starting your own answer or riding one from a live feed, then watch a simulated crowd copy it over 24 hours and earn a cat-themed level from Stray to Leader of the Pride. Night rooftop look with cats, similar to daily web games like Wordle or Krillion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf3ec,#17102b);--ink:light-dark(#1d1433,#f6efe7);--mut:light-dark(#625776,#bcb1cc);--card:light-dark(#ffffff,#241a40);--line:light-dark(#eadcd2,#3a2d5c);--acc:#d92a66;--plum:#2b1c55;--eye:#ffd84d;--grow:light-dark(#1d8a4c,#4fd08a);--warm:light-dark(#a86a00,#ffc24d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 40px}
+.btn{font:600 17px Fredoka,system-ui,sans-serif;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:12px 24px;min-height:44px;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:default}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--eye);outline-offset:2px}
+.note{font-size:13px;color:var(--mut);margin:8px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="cat" viewBox="0 0 64 56"><g fill="currentColor"><ellipse cx="26" cy="40" rx="17" ry="13"/><circle cx="44" cy="23" r="11"/><path d="M35 17 37 3 45 13Z"/><path d="M46 13 53 3 54 18Z"/></g><path d="M10 45C0 41 2 27 10 27" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="22" r="1.9" fill="#ffd84d"/><circle cx="48" cy="22" r="1.9" fill="#ffd84d"/></symbol></defs></svg>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:var(--plum);color:#f6efe7}
+.brand{display:flex;gap:8px;align-items:center;font:600 24px Fredoka,system-ui,sans-serif}
+.logo{width:34px;height:30px;color:#ff6b9a}
+.pill{font-size:13px;color:#cfc4e0}
+</style>
+<header class="top"><div class="brand"><svg class="logo" aria-hidden="true"><use href="#cat"/></svg>Copycat</div><span id="daylbl" class="pill">Day 1 · prototype</span></header>
+
+<style>
+.hero{background:var(--plum);color:#f6efe7}
+.heroin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;max-width:1040px}
+.hero h1{font-size:clamp(42px,7vw,58px)}
+.lede{font-size:18px;margin:14px 0}
+.how{padding-left:20px;margin:0 0 20px}.how li{margin:6px 0}
+.hero .note{color:#cfc4e0}
+.scene{width:100%;height:auto;display:block}
+@media(max-width:700px){.heroin{grid-template-columns:minmax(0,1fr)}.scene{order:-1;max-height:250px}}
+</style>
+<section id="intro" class="screen hero">
+<div class="wrap heroin">
+<div>
+<h1>Get copied.</h1>
+<p class="lede">Three prompts a day. Start your own answer, or ride one that's taking off. Every player who copies after you is one of your copycats.</p>
+<ol class="how">
+<li><b>Start</b> a new answer: risky, but you're at the front of the chain.</li>
+<li><b>Ride</b> a rising answer: safer, and the earlier you join the better.</li>
+<li>Watch 24 hours of copycats roll in, then get your level.</li>
+</ol>
+<button id="go" class="btn">Play today's 3 prompts</button>
+<p class="note">Prototype: the other players are a simulated crowd of about 3,000 a day, with made-up taste.</p>
+</div>
+<svg class="scene" viewBox="0 0 400 300" role="img" aria-label="A line of cats on night rooftops following a pink lead cat">
+<circle cx="318" cy="66" r="34" fill="#f6efe7"/><circle cx="304" cy="58" r="6" fill="#e6dccf"/><circle cx="330" cy="80" r="4" fill="#e6dccf"/>
+<g fill="#f6efe7"><circle cx="40" cy="40" r="1.6"/><circle cx="110" cy="70" r="1.2"/><circle cx="180" cy="30" r="1.8"/><circle cx="240" cy="96" r="1.2"/><circle cx="70" cy="120" r="1.4"/><circle cx="380" cy="140" r="1.4"/><circle cx="220" cy="54" r="1"/></g>
+<path d="M0 300V236L400 196V300Z" fill="#140d28"/>
+<rect x="60" y="196" width="22" height="40" fill="#140d28"/><rect x="56" y="190" width="30" height="8" fill="#140d28"/>
+<path d="M300 300V224L350 192 400 224V300Z" fill="#1d1338"/>
+<rect x="318" y="246" width="14" height="18" fill="#ffd84d" opacity=".85"/><rect x="336" y="246" width="14" height="18" fill="#ffd84d" opacity=".55"/>
+<g color="#bcb1cc"><use href="#cat" x="102" y="196" width="34" height="30"/><use href="#cat" x="142" y="190" width="38" height="33"/><use href="#cat" x="186" y="183" width="42" height="37"/></g>
+<use href="#cat" x="234" y="166" width="58" height="51" color="#ff6b9a"/>
+</svg>
+</div>
+</section>
+
+<style>
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin:0 0 6px}
+#ptext{font-size:clamp(28px,5vw,40px);margin:6px 0 16px}
+.timer{height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:var(--acc)}
+.play h3{font-size:19px;margin:22px 0 10px}
+.feed{display:grid;gap:10px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:12px 14px;font:inherit;cursor:pointer;min-height:60px}
+.card:hover{border-color:var(--acc)}
+.card b{font:600 20px Fredoka,system-ui,sans-serif;overflow-wrap:anywhere}
+.spark{width:72px;height:30px;display:block}
+.tag{font:600 16px Fredoka,system-ui,sans-serif;padding:7px 14px;border-radius:99px;white-space:nowrap;color:#fff;min-width:118px;text-align:center}
+.t-boom{background:#e0245e}.t-gain{background:#1d8a4c}.t-fresh{background:#2f6fe0}.t-flat{background:#8a8296}
+@media(max-width:480px){.card{grid-template-columns:minmax(0,1fr) auto}.spark{display:none}.tag{min-width:0}}
+.startf{display:flex;gap:8px;flex-wrap:wrap}
+.startf input{flex:1 1 220px;font:16px Inter,system-ui,sans-serif;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+</style>
+<section id="play" class="screen play" hidden>
+<div class="wrap">
+<p class="meta"><span id="pnum"></span><span id="pclock"></span></p>
+<h2 id="ptext"></h2>
+<div class="timer" aria-hidden="true"><i id="tbar"></i></div>
+<h3>Ride a trend</h3>
+<div id="feed" class="feed"></div>
+<h3>Or start your own</h3>
+<form id="startf" class="startf"><input id="ans" maxlength="40" autocomplete="off" placeholder="Type a new answer" aria-label="Your answer"><button class="btn">Start it</button></form>
+<p class="note">You have 20 seconds. One answer per prompt.</p>
+</div>
+</section>
+
+<style>
+.msg{font-size:17px;margin:10px 0}
+.big{display:flex;align-items:baseline;gap:10px;margin:6px 0 12px}
+#ffnum{font:600 clamp(56px,12vw,88px)/1 Fredoka,system-ui,sans-serif;color:var(--acc)}
+.big small{font-size:18px;color:var(--mut)}
+.chart{width:100%;height:150px;display:block;background:var(--card);border-radius:14px;border:2px solid var(--line)}
+.parade{display:flex;flex-wrap:wrap;gap:4px;min-height:30px;margin:14px 0}
+.parade svg{width:30px;height:26px;color:var(--mut)}.parade svg.me{color:var(--acc)}
+</style>
+<section id="ff" class="screen" hidden>
+<div class="wrap">
+<p class="meta"><span id="ffhead">Fast-forwarding 24 hours</span><span id="ffclock"></span></p>
+<p id="ffmsg" class="msg"></p>
+<div class="big"><span id="ffnum">0</span><small>copycats</small></div>
+<svg id="chart" class="chart" role="img" aria-label="Your copycats over 24 hours"></svg>
+<div id="parade" class="parade" aria-hidden="true"></div>
+<p id="ffres" class="msg"></p>
+<button id="next" class="btn" disabled>Next prompt</button>
+</div>
+</section>
+
+<style>
+.badge{display:flex;gap:18px;align-items:center;background:var(--plum);color:#f6efe7;border-radius:22px;padding:22px}
+.badge .note{color:#cfc4e0;margin:0}
+.bcat{width:96px;height:84px;color:#ff6b9a;flex:none}
+#lvl{font-size:clamp(34px,6vw,50px);margin:4px 0}
+#lvldesc{margin:0;color:#e6dcf2}
+.sum h3{font-size:19px;margin:24px 0 10px}
+.rows{display:grid;gap:8px;margin-top:16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.row b{font:600 20px Fredoka,system-ui,sans-serif;white-space:nowrap}
+.ladder{list-style:none;padding:0;margin:0;display:grid;gap:3px}
+.ladder li{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border-radius:10px;color:var(--mut);font-size:15px}
+.ladder li span:first-child{font-weight:600}
+.ladder li.on{background:var(--acc);color:#fff}
+.share{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;margin:0 0 12px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<section id="sum" class="screen sum" hidden>
+<div class="wrap">
+<div class="badge"><svg class="bcat" aria-hidden="true"><use href="#cat"/></svg><div><p class="note">Today's level</p><h2 id="lvl"></h2><p id="lvldesc"></p></div></div>
+<div id="rows" class="rows"></div>
+<h3>The ladder</h3>
+<ol id="ladder" class="ladder"></ol>
+<h3>Share card</h3>
+<pre id="share" class="share"></pre>
+<div class="acts"><button id="copy" class="btn">Copy share card</button><button id="again" class="btn ghost">Play another day</button></div>
+</div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('en-GB');
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+function pickW(arr,f,rng){let s=0;const ws=arr.map(x=>{const v=Math.max(0,f(x));s+=v;return v});let r=rng()*s;for(let i=0;i<arr.length;i++){r-=ws[i];if(r<=0)return arr[i]}return arr[arr.length-1]}
+
+// [answer, how often people think of it alone, how catchy it is]
+const PROMPTS=[
+{q:'Name a new colour',c:[['Sky blue',8,.3],['Midnight black',3,.35],['Ocean teal',3,.4],['Toast brown',.6,.75],['Sad beige',.8,.8],['Lava orange',2,.5],['Goblin green',1,.85],['Wet cardboard',.6,.9],['Rainbow',5,.2],['Sunset',6,.35],['Mint',4,.3],['Oat milk',.8,.7]]},
+{q:'A better name for Monday',c:[['Funday',8,.3],['Moanday',5,.55],['Sunday 2',1,.7],['Doomsday',2,.5],["Mondon't",.7,.85],['Blehday',1,.6],['Coffee Day',2,.4],['Sadurday',.8,.75],['Day Zero',1,.5],['Monster Day',1.5,.4]]},
+{q:'A word for when your phone dies at 1%',c:[['Betrayal',4,.5],['Phone grief',.8,.85],['Batterycide',.6,.8],['Blackout',3,.35],['Low battery panic',1,.6],['1% club',1.5,.65],['RIP',5,.3],['Unplugged',2,.35],['Percentrauma',.5,.75],['Deadlined',.7,.7]]},
+{q:'The perfect group chat name',c:[['The Group Chat',5,.2],['Besties',6,.25],['The Squad',5,.3],['Chaos Central',2,.5],['Left on Read',1,.75],['Unhinged Committee',.8,.85],['Muted',1,.6],['Meme Team',3,.4],['No Thoughts',1,.65],['One Brain Cell',.6,.8]]},
+{q:'What to shout when you win at anything',c:[["Let's go",7,.3],['Yes',5,.2],['GG',5,.35],['Easy',4,.4],['Get in',3,.5],['Built different',1.5,.7],['Main character',1,.65],['Cooked them',.8,.8],['Ate',1,.75],['Unstoppable',2,.35]]},
+{q:'Name a pet rock',c:[['Rocky',8,.3],['The Rock',6,.35],['Pebbles',5,.4],['Dwayne',2,.6],['Stoney',3,.35],['Gerald',1,.8],['Sir Rocksalot',.7,.85],['Boulder',2,.4],['Kevin',1.2,.75],['Sedimental',.5,.9]]}
+];
+const ADJ=['crunchy','sleepy','tiny','haunted','soggy','electric','grumpy','velvet','cosmic','feral','polite','lukewarm','spicy','dusty','loud','secret'];
+const NOUN=['cloud','toast','goblin','pigeon','sock','biscuit','lamp','pickle','gremlin','noodle','spoon','dragon','teapot','pebble','wizard','duck'];
+const WIN=1440,FRESHQ=60;
+const LEVELS=[['Stray','Nobody copied you today'],['House Cat','A few copycats'],['Alley Cat','A decent following'],['Lynx','Top 20% of players'],['Panther','Top 10%'],['Tiger','Top 5%'],['Lion','Top 1%'],['Leader of the Pride',"You started one of the day's biggest chains"]];
+
+function recent(ch,t,win){const a=ch.riders,x=t-win;let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;if(a[m].t<=x)lo=m+1;else hi=m}return a.length-lo}
+function addStart(w,text,appeal,t,who){const key=norm(text)||'?';let ch=w.byKey.get(key);if(!ch){ch={text,key,appeal,start:t,starters:[],riders:[],shown:0};w.chains.push(ch);w.byKey.set(key,ch)}ch.starters.push({t,who});return ch}
+function getFeed(w,t){
+  if(w.feedT===t)return w.feed;
+  const cs=w.chains,out=[];
+  let tr=null,tv=-1;for(const c of cs){if(!c.riders.length)continue;const v=recent(c,t,60)*1e4+c.riders.length;if(v>tv){tv=v;tr=c}}
+  if(tr)out.push({ch:tr,slot:'Trending'});
+  let ri=null,rv=0;for(const c of cs){if(c===tr||c.riders.length<2)continue;const v=recent(c,t,45)/Math.sqrt(c.riders.length+4);if(v>rv){rv=v;ri=c}}
+  if(ri)out.push({ch:ri,slot:'Rising'});
+  const fr=cs.filter(c=>c.shown<FRESHQ&&c!==tr&&c!==ri);
+  if(fr.length)out.push({ch:fr[fr.length-1-Math.floor(w.rng()*Math.min(fr.length,25))],slot:'New'});
+  let g=0;while(out.length<3&&out.length<cs.length&&g++<30){const c=cs[Math.floor(w.rng()*cs.length)];if(!out.some(o=>o.ch===c))out.push({ch:c,slot:'New'})}
+  w.feedT=t;w.feed=out;return out;
+}
+function momentum(c,t){return (recent(c,t,60)+.5)/(1+c.riders.length*.04)}
+function simArrival(w,t){
+  const feed=getFeed(w,t);
+  if(!feed.length||w.rng()<(feed.length<2?.7:.3)){
+    let ch;
+    if(w.rng()<.75){const c=pickW(w.p.c,x=>x[1],w.rng);ch=addStart(w,c[0],c[2],t,'sim')}
+    else ch=addStart(w,ADJ[Math.floor(w.rng()*ADJ.length)]+' '+NOUN[Math.floor(w.rng()*NOUN.length)],.05+w.rng()*.35,t,'sim');
+    w.acts.push({t,kind:'start',ch});
+  }else{
+    for(const f of feed)f.ch.shown++;
+    const f=pickW(feed,f=>f.ch.appeal**2*(.3+momentum(f.ch,t))*(f.slot==='Rising'?1.2:f.slot==='New'?.9:1),w.rng);
+    f.ch.riders.push({t,who:'sim'});w.acts.push({t,kind:'ride',ch:f.ch,idx:f.ch.riders.length-1});
+  }
+  w.arrivals++;
+}
+function runTo(w,T){while(w.t<T){w.t++;const n=w.rng()<.5?(w.rng()<.5?1:3):2;for(let i=0;i<n;i++)simArrival(w,w.t)}}
+function score(me){
+  if(!me||me.kind==='miss')return 0;
+  const end=me.t+WIN,a=me.ch.riders;let n=0;
+  if(me.kind==='ride'){for(let i=me.idx+1;i<a.length;i++)if(a[i].t<=end)n++;return n}
+  for(const r of a)if(r.t>me.t&&r.t<=end)n++;
+  return Math.floor(n/Math.max(1,me.ch.starters.length));
+}
+const clock=m=>{const d=Math.floor(m/1440),x=((m%1440)+1440)%1440,h=Math.floor(x/60),mm=String(x%60).padStart(2,'0');return `${(h%12)||12}:${mm} ${h<12?'am':'pm'}${d>0?' tomorrow':''}`};
+const STAT={boom:['⇈ Exploding','#e0245e'],gain:['↗ Gaining','#1d8a4c'],fresh:['✦ Fresh','#2f6fe0'],flat:['→ Flat','#8a8296']};
+function status(c,t){const s=c.riders.length,r=recent(c,t,60);if(s<4&&t-c.start<90)return'fresh';if(r>=Math.max(5,s*.17))return'boom';if(r>=Math.max(1,s*.06))return'gain';return s<4?'fresh':'flat'}
+function spark(c,t,col){const b=Array(12).fill(0);for(let i=c.riders.length-1;i>=0;i--){const d=t-c.riders[i].t;if(d>=180)break;b[11-Math.floor(d/15)]++}let acc=0;const cum=b.map(v=>acc+=v),mx=Math.max(1,acc);return `<svg class="spark" viewBox="0 0 72 30" aria-hidden="true"><polyline points="${cum.map((v,i)=>`${(3+i*6).toFixed(0)},${(27-v/mx*24).toFixed(1)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+
+let day=0,rng,picks,pi,results,w,me,timer,raf;
+function show(id){for(const s of document.querySelectorAll('.screen'))s.hidden=s.id!==id;window.scrollTo(0,0)}
+
+function newDay(){
+  day++;rng=mulberry32(Date.now()^hash('day'+day));
+  const ids=PROMPTS.map((_,i)=>i).sort(()=>rng()-.5);picks=ids.slice(0,3);pi=0;results=[];
+  $('#daylbl').textContent=`Day ${day} · prototype`;
+  startPrompt();
+}
+function startPrompt(){
+  const p=PROMPTS[picks[pi]];
+  w={p,rng:mulberry32(hash(p.q)^Math.floor(rng()*1e9)),chains:[],byKey:new Map(),t:0,arrivals:0,acts:[],feedT:-1,feed:[]};
+  const T0=360+Math.floor(w.rng()*600);runTo(w,T0);
+  $('#pnum').textContent=`Prompt ${pi+1} of 3`;
+  $('#pclock').textContent=`You're playing at ${clock(T0)} · ${fmt(w.arrivals)} players answered before you`;
+  $('#ptext').textContent=p.q;$('#ans').value='';
+  const feed=getFeed(w,T0);
+  $('#feed').innerHTML=feed.map((f,i)=>{const k=status(f.ch,T0),[lab,col]=STAT[k];return `<button class="card" data-i="${i}" aria-label="Ride ${esc(f.ch.text)}, ${lab.slice(2)}"><b>${esc(f.ch.text)}</b>${spark(f.ch,T0,col)}<span class="tag t-${k}">${lab}</span></button>`}).join('');
+  show('play');
+  let left=200;$('#tbar').style.width='100%';clearInterval(timer);
+  timer=setInterval(()=>{left--;$('#tbar').style.width=(left/2)+'%';if(left<=0){clearInterval(timer);const v=$('#ans').value.trim();v?choose({kind:'start',text:v}):choose({kind:'miss'})}},100);
+}
+function choose(c){
+  clearInterval(timer);
+  const T0=w.t;
+  if(c.kind==='ride'){const ch=c.f.ch;ch.riders.push({t:T0,who:'me'});me={kind:'ride',t:T0,ch,idx:ch.riders.length-1,text:ch.text,pos:ch.riders.length}}
+  else if(c.kind==='start'){
+    const key=norm(c.text)||'?',before=w.byKey.get(key);
+    const ch=addStart(w,c.text,before?before.appeal:.3+(hash(key)%1000)/1000*.6,T0,'me');
+    me={kind:'start',t:T0,ch,text:ch.text,others:ch.starters.length-1};
+  }else me={kind:'miss',t:T0,text:''};
+  fastForward();
+}
+function fastForward(){
+  show('ff');$('#next').disabled=true;$('#ffres').textContent='';$('#ffhead').textContent='Fast-forwarding 24 hours';
+  const q=`“${esc(me.text)}”`;
+  $('#ffmsg').innerHTML=me.kind==='ride'?`You rode ${q} as <b>#${fmt(me.pos)}</b> in its chain.`:me.kind==='start'?(me.others?`You typed ${q}, but ${fmt(me.others)} ${me.others===1?'player':'players'} had already thought of it alone. You share the credit with everyone who types it.`:`You started ${q}. Nobody has said it before: you're at the front of the chain.`):`Time ran out, so you missed this prompt.`;
+  $('#next').textContent=pi<2?'Next prompt':'See my level';
+  const end=me.t+WIN,series=[[0,0]];
+  const step=()=>{
+    runTo(w,Math.min(w.t+8,end));
+    const s=score(me);series.push([w.t-me.t,s]);
+    $('#ffnum').textContent=fmt(s);$('#ffclock').textContent=clock(w.t);
+    draw(series);parade(s);
+    if(w.t<end)raf=requestAnimationFrame(step);else finish(s);
+  };
+  cancelAnimationFrame(raf);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){runTo(w,end);const s=score(me);series.push([WIN,s]);$('#ffnum').textContent=fmt(s);$('#ffclock').textContent=clock(end);draw(series);parade(s);finish(s)}
+  else raf=requestAnimationFrame(step);
+}
+function draw(series){
+  const svg=$('#chart'),W=svg.clientWidth||600,H=150,max=Math.max(5,...series.map(p=>p[1]));
+  const pts=series.map(([x,y])=>`${(12+x/WIN*(W-24)).toFixed(1)},${(H-14-y/max*(H-32)).toFixed(1)}`).join(' ');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`<polyline points="${pts}" fill="none" stroke="#d92a66" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><text x="12" y="${H-2}" font-size="11" fill="currentColor" opacity=".6">your answer</text><text x="${W-12}" y="${H-2}" font-size="11" text-anchor="end" fill="currentColor" opacity=".6">+24 hours</text>`;
+}
+function parade(s){const n=Math.min(40,Math.round(Math.sqrt(s)*1.6));const el=$('#parade');if(el.childElementCount===n+1)return;el.innerHTML='<svg class="me"><use href="#cat"/></svg>'+'<svg><use href="#cat"/></svg>'.repeat(n)}
+function finish(s){
+  $('#ffhead').textContent='24 hours later';
+  const peers=w.acts.filter(a=>Math.abs(a.t-me.t)<=120).map(score);
+  const pct=peers.length?(peers.filter(x=>x<s).length+.5*peers.filter(x=>x===s).length)/peers.length*100:0;
+  const top=[...w.chains].sort((a,b)=>b.riders.length-a.riders.length).slice(0,3);
+  const leader=me.kind==='start'&&top.includes(me.ch)&&me.ch.starters[0].who==='me';
+  const total=me.kind==='start'?me.ch.riders.filter(r=>r.t>me.t&&r.t<=me.t+WIN).length:0;
+  $('#ffres').innerHTML=me.kind==='miss'?'No answer, no copycats.':me.kind==='ride'?`<b>${fmt(s)}</b> players joined the chain after you. Better than ${Math.round(pct)}% of players who answered around the same time.`:(me.ch.starters.length>1?`${fmt(total)} players copied “${esc(me.text)}”, split between ${fmt(me.ch.starters.length)} players who thought of it. You keep <b>${fmt(s)}</b>.`:`<b>${fmt(s)}</b> players copied you, and every one is yours.`)+(me.kind!=='ride'&&me.kind!=='miss'?` Better than ${Math.round(pct)}% of players who answered around the same time.`:'')+(leader?' <b>It was one of the 3 biggest chains of the day.</b>':'');
+  results.push({kind:me.kind,text:me.text,score:s,pct,leader});
+  $('#next').disabled=false;
+}
+function summary(){
+  const tot=results.reduce((a,r)=>a+r.score,0),avg=results.reduce((a,r)=>a+r.pct,0)/3,lead=results.some(r=>r.leader);
+  let L=tot===0?0:avg<50?1:avg<80?2:avg<90?3:avg<95?4:avg<99?5:6;if(lead)L=7;
+  $('#lvl').textContent=LEVELS[L][0];$('#lvldesc').textContent=`${fmt(tot)} copycats today · ${LEVELS[L][1]}`;
+  $('#rows').innerHTML=results.map(r=>`<div class="row"><span>${r.kind==='miss'?'Missed':`${r.kind==='start'?'Started':'Rode'} “${esc(r.text)}”`}</span><b>${fmt(r.score)}</b></div>`).join('');
+  $('#ladder').innerHTML=LEVELS.map((l,i)=>`<li class="${i===L?'on':''}"><span>${l[0]}</span><span>${l[1]}</span></li>`).join('');
+  $('#share').textContent=`COPYCAT · Day ${day}\n`+results.map((r,i)=>`${i+1}. ${r.kind==='miss'?'Missed':`${r.kind==='start'?'Started':'Rode'} "${r.text}" - ${fmt(r.score)} copycats`}`).join('\n')+`\nLevel: ${LEVELS[L][0]}`;
+  $('#copy').textContent='Copy share card';
+  show('sum');
+}
+$('#go').addEventListener('click',newDay);
+$('#again').addEventListener('click',newDay);
+$('#feed').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)choose({kind:'ride',f:w.feed[+b.dataset.i]})});
+$('#startf').addEventListener('submit',e=>{e.preventDefault();const v=$('#ans').value.trim();if(v)choose({kind:'start',text:v})});
+$('#next').addEventListener('click',()=>{pi++;pi<3?startPrompt():summary()});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#share').textContent);$('#copy').textContent='Copied'}catch(e){$('#copy').textContent='Copy failed: select the text instead'}});
+}
+</script>
+</body>
+</html>
