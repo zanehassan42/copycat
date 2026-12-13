@@ -19,3 +19,7 @@ Then open http://localhost:3000 (on a phone on the same Wi-Fi, use your computer
 - `components/art.tsx`: the SVG mascot, parade cat, crowd scene and night backdrop.
 - `components/widgets.tsx`: odometer counter, sparkline, 24h chart, parade, confetti.
 - `app/globals.css`: all styling.
+
+## Hosted preview
+
+`PREVIEW_EXPORT=1 npx next build` writes a static copy to `.next-preview/` with relative asset paths, used for the hosted preview link. Normal builds and Vercel are unaffected.
